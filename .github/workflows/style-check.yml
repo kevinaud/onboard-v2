@@ -1,0 +1,38 @@
+name: Check Code Style
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  style-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore .NET local tools
+        run: dotnet tool restore
+
+      - name: Restore solution
+        run: dotnet restore onboard-pro/Onboard.sln
+
+      - name: Build solution
+        run: dotnet build onboard-pro/Onboard.sln --no-restore
+
+      - name: Run ReSharper CleanupCode
+        run: dotnet tool run jb cleanupcode onboard-pro/Onboard.sln --profile="GoogleStyle"
+
+      - name: Check for formatting changes
+        run: |
+          git status --short
+          git diff --exit-code
+          echo "::notice::Code style is compliant."

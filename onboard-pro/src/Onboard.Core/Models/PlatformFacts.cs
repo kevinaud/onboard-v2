@@ -9,10 +9,10 @@ namespace Onboard.Core.Models;
 /// </summary>
 public enum OperatingSystem
 {
-  Windows,
-  MacOs,
-  Linux,
-  Unknown,
+    Windows,
+    MacOs,
+    Linux,
+    Unknown,
 }
 
 /// <summary>
@@ -20,9 +20,9 @@ public enum OperatingSystem
 /// </summary>
 public enum Architecture
 {
-  X64,
-  Arm64,
-  Unknown,
+    X64,
+    Arm64,
+    Unknown,
 }
 
 /// <summary>

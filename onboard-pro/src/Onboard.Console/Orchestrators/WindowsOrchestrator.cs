@@ -2,38 +2,38 @@
 // Copyright (c) PlaceholderCompany. All rights reserved.
 // </copyright>
 
-namespace Onboard.Console.Orchestrators;
-
 using Onboard.Core.Abstractions;
 using Onboard.Core.Models;
 using Onboard.Core.Steps.Shared;
 using Onboard.Core.Steps.Windows;
+
+namespace Onboard.Console.Orchestrators;
 
 /// <summary>
 /// Orchestrator for Windows host onboarding.
 /// </summary>
 public class WindowsOrchestrator : SequentialOrchestrator
 {
-  public WindowsOrchestrator(
-    IUserInteraction ui,
-    ExecutionOptions executionOptions,
-    EnableWslFeaturesStep enableWslFeaturesStep,
-    InstallGitForWindowsStep installGitForWindowsStep,
-    InstallGitHubCliStep installGitHubCliStep,
-    InstallWindowsVsCodeStep installWindowsVsCodeStep,
-    EnsureVsCodeRemoteExtensionPackStep ensureVsCodeRemoteExtensionPackStep,
-    ConfigureVsCodeDotfilesStep configureVsCodeDotfilesStep,
-    InstallDockerDesktopStep installDockerDesktopStep,
-    ConfigureDockerDesktopWslIntegrationStep configureDockerDesktopWslIntegrationStep,
-    PreAuthenticateGitCredentialManagerStep preAuthenticateGitCredentialManagerStep,
-    ConfigureGitUserStep configureGitUserStep
-  )
-    : base(
-      ui,
-      executionOptions,
-      "Windows host onboarding",
-      new IOnboardingStep[]
-      {
+    public WindowsOrchestrator(
+      IUserInteraction ui,
+      ExecutionOptions executionOptions,
+      EnableWslFeaturesStep enableWslFeaturesStep,
+      InstallGitForWindowsStep installGitForWindowsStep,
+      InstallGitHubCliStep installGitHubCliStep,
+      InstallWindowsVsCodeStep installWindowsVsCodeStep,
+      EnsureVsCodeRemoteExtensionPackStep ensureVsCodeRemoteExtensionPackStep,
+      ConfigureVsCodeDotfilesStep configureVsCodeDotfilesStep,
+      InstallDockerDesktopStep installDockerDesktopStep,
+      ConfigureDockerDesktopWslIntegrationStep configureDockerDesktopWslIntegrationStep,
+      PreAuthenticateGitCredentialManagerStep preAuthenticateGitCredentialManagerStep,
+      ConfigureGitUserStep configureGitUserStep
+    )
+      : base(
+        ui,
+        executionOptions,
+        "Windows host onboarding",
+        new IOnboardingStep[]
+        {
         enableWslFeaturesStep,
         installGitForWindowsStep,
         installGitHubCliStep,
@@ -44,6 +44,6 @@ public class WindowsOrchestrator : SequentialOrchestrator
         configureDockerDesktopWslIntegrationStep,
         preAuthenticateGitCredentialManagerStep,
         configureGitUserStep,
-      }
-    ) { }
+        }
+      ) { }
 }

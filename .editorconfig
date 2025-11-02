@@ -1,52 +1,180 @@
 root = true
 
-[*.cs]
-# CSharpier will read and respect the following properties.
-# Set the desired maximum line length. CSharpier uses this as its "printWidth".
-max_line_length = 120
-
-# Configure indentation style and size.
-indent_style = space
-indent_size = 2
-
-# Configure end-of-line characters. Use 'lf' for consistency across platforms.
+[*]
 end_of_line = lf
-
-# Standard .NET formatting options respected by CSharpier.
 insert_final_newline = true
-trim_trailing_whitespace = true
-
-# Additional analyzer configuration retained from prior settings.
 charset = utf-8
-dotnet_separate_import_directive_groups = true
-dotnet_sort_system_directives_first = true
 
-# var preferences
-csharp_style_var_for_built_in_types = false:error
-csharp_style_var_when_type_is_apparent = true:suggestion
-csharp_style_var_elsewhere = false:suggestion
+[*.{cs,vb}]
+# ==================================
+# GOOGLE C# BASE SETTINGS
+# ==================================
+indent_style = space
+indent_size = 4
+tab_width = 4
 
-# Qualification & this.
+# ==================================
+# GOOGLE C# NAMING CONVENTIONS
+# ==================================
+
+# 1. Define Symbol Groups (The 'What')
+dotnet_naming_symbols.public_symbols.applicable_kinds = class, struct, interface, enum, property, method, field, event, delegate, namespace
+dotnet_naming_symbols.public_symbols.applicable_accessibilities = public
+dotnet_naming_symbols.public_symbols.required_modifiers =
+
+dotnet_naming_symbols.internal_symbols.applicable_kinds = class, struct, interface, enum, property, method, field, event, delegate
+dotnet_naming_symbols.internal_symbols.applicable_accessibilities = internal
+dotnet_naming_symbols.internal_symbols.required_modifiers =
+
+dotnet_naming_symbols.private_symbols.applicable_kinds = class, struct, enum, property, method, field, event, delegate
+dotnet_naming_symbols.private_symbols.applicable_accessibilities = private
+dotnet_naming_symbols.private_symbols.required_modifiers =
+
+dotnet_naming_symbols.interface.applicable_kinds = interface
+dotnet_naming_symbols.interface.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.interface.required_modifiers =
+
+dotnet_naming_symbols.non_public_fields_and_props.applicable_kinds = field, property
+dotnet_naming_symbols.non_public_fields_and_props.applicable_accessibilities = private, internal, protected, protected_internal
+dotnet_naming_symbols.non_public_fields_and_props.required_modifiers =
+
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+dotnet_naming_symbols.parameters.applicable_accessibilities =
+dotnet_naming_symbols.parameters.required_modifiers =
+
+dotnet_naming_symbols.local_variables.applicable_kinds = local
+dotnet_naming_symbols.local_variables.applicable_accessibilities =
+dotnet_naming_symbols.local_variables.required_modifiers =
+
+# 2. Define Naming Styles (The 'How')
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+dotnet_naming_style.pascal_case_style.required_prefix =
+dotnet_naming_style.pascal_case_style.required_suffix =
+dotnet_naming_style.pascal_case_style.word_separator =
+dotnet_naming_style.pascal_case_style.first_word_uppercase = true
+
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+dotnet_naming_style.camel_case_style.required_prefix =
+dotnet_naming_style.camel_case_style.required_suffix =
+dotnet_naming_style.camel_case_style.word_separator =
+dotnet_naming_style.camel_case_style.first_word_uppercase = false
+
+dotnet_naming_style.private_camel_case_style.capitalization = camel_case
+dotnet_naming_style.private_camel_case_style.required_prefix = _
+dotnet_naming_style.private_camel_case_style.required_suffix =
+dotnet_naming_style.private_camel_case_style.word_separator =
+dotnet_naming_style.private_camel_case_style.first_word_uppercase = false
+
+dotnet_naming_style.interface_style.capitalization = pascal_case
+dotnet_naming_style.interface_style.required_prefix = I
+dotnet_naming_style.interface_style.required_suffix =
+dotnet_naming_style.interface_style.word_separator =
+dotnet_naming_style.interface_style.first_word_uppercase = true
+
+# 3. Define Naming Rules (The 'Binding')
+dotnet_naming_rule.public_members_must_be_pascal_case.symbols = public_symbols
+dotnet_naming_rule.public_members_must_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.public_members_must_be_pascal_case.severity = warning
+
+dotnet_naming_rule.internal_members_must_be_pascal_case.symbols = internal_symbols
+dotnet_naming_rule.internal_members_must_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.internal_members_must_be_pascal_case.severity = warning
+
+dotnet_naming_rule.private_members_must_be_pascal_case.symbols = private_symbols
+dotnet_naming_rule.private_members_must_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.private_members_must_be_pascal_case.severity = warning
+
+dotnet_naming_rule.interfaces_must_be_pascal_case_with_i_prefix.symbols = interface
+dotnet_naming_rule.interfaces_must_be_pascal_case_with_i_prefix.style = interface_style
+dotnet_naming_rule.interfaces_must_be_pascal_case_with_i_prefix.severity = warning
+
+dotnet_naming_rule.non_public_fields_and_props_must_be_camel_case_with_underscore.symbols = non_public_fields_and_props
+dotnet_naming_rule.non_public_fields_and_props_must_be_camel_case_with_underscore.style = private_camel_case_style
+dotnet_naming_rule.non_public_fields_and_props_must_be_camel_case_with_underscore.severity = warning
+
+dotnet_naming_rule.parameters_must_be_camel_case.symbols = parameters
+dotnet_naming_rule.parameters_must_be_camel_case.style = camel_case_style
+dotnet_naming_rule.parameters_must_be_camel_case.severity = warning
+
+dotnet_naming_rule.local_variables_must_be_camel_case.symbols = local_variables
+dotnet_naming_rule.local_variables_must_be_camel_case.style = camel_case_style
+dotnet_naming_rule.local_variables_must_be_camel_case.severity = warning
+
+# ==================================
+# GOOGLE C# FORMATTING (K&R STYLE)
+# ==================================
+
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+csharp_space_after_cast = true
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_semicolon_in_for_statement = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_around_declaration_statements = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_before_comma = false
+csharp_space_before_dot = false
+csharp_space_before_open_square_brackets = false
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_between_empty_square_brackets = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_name_and_opening_parenthesis = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_between_square_brackets = false
+
+# ==================================
+# GOOGLE C# LANGUAGE & ORGANIZATION
+# ==================================
+
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true:warning
+
+csharp_preferred_modifier_order = public, protected, internal, private, new, abstract, virtual, override, sealed, static, readonly, extern, unsafe, volatile, async:warning
+
 dotnet_style_qualification_for_field = false:suggestion
 dotnet_style_qualification_for_property = false:suggestion
 dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
 
-# Braces & newlines
-csharp_new_line_before_open_brace = all
-csharp_preserve_single_line_blocks = true
+dotnet_style_predefined_type_for_locals_parameters_members = true:warning
+dotnet_style_predefined_type_for_member_access = true:warning
+dotnet_style_var_for_built_in_types = true
+dotnet_style_var_when_type_is_apparent = true
+dotnet_style_var_elsewhere = true
 
-# Naming example
-dotnet_naming_rule.private_fields_should_be_camel_case.severity = warning
-dotnet_naming_rule.private_fields_should_be_camel_case.symbols = private_fields
-dotnet_naming_rule.private_fields_should_be_camel_case.style = camel_underscore
+csharp_style_expression_bodied_methods = false:suggestion
+csharp_style_expression_bodied_constructors = false:suggestion
+csharp_style_expression_bodied_operators = false:suggestion
+csharp_style_expression_bodied_properties = true:suggestion
+csharp_style_expression_bodied_indexers = true:suggestion
+csharp_style_expression_bodied_accessors = true:suggestion
+csharp_style_expression_bodied_lambdas = true:suggestion
+csharp_style_expression_bodied_local_functions = false:suggestion
 
-dotnet_naming_symbols.private_fields.applicable_kinds = field
-dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:warning
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:warning
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:warning
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:suggestion
 
-dotnet_naming_style.camel_underscore.capitalization = camel_case
-dotnet_naming_style.camel_underscore.required_prefix = _
+csharp_prefer_braces = true:warning
 
-# Disable overly strict analyzers
+# ==================================
+# ANALYZER SEVERITY OVERRIDES (LEGACY)
+# ==================================
+
 dotnet_diagnostic.SA0001.severity = none
 dotnet_diagnostic.SA1101.severity = none
 dotnet_diagnostic.SA1201.severity = none

@@ -18,8 +18,11 @@ jobs:
         run: dotnet restore
       - name: Restore local tools
         run: dotnet tool restore
-      - name: Verify formatting
-        run: dotnet csharpier check .
+      - name: Verify code style
+        run: |
+          dotnet tool run jb cleanupcode Onboard.sln --profile="GoogleStyle"
+          git status --short
+          git diff --exit-code
       - name: Build (fail on warnings)
         run: dotnet build --configuration Release -warnaserror
       - name: Test

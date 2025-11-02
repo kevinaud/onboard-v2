@@ -2,10 +2,10 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "csharpier": {
-      "version": "1.1.2",
+    "jetbrains.resharper.globaltools": {
+      "version": "2025.3.0-eap08",
       "commands": [
-        "csharpier"
+        "jb"
       ],
       "rollForward": false
     }

@@ -164,6 +164,11 @@ Run the console app directly from the repo while developing:
 dotnet run --project onboard-pro/src/Onboard.Console/Onboard.Console.csproj -- --mode wsl-guest --dry-run
 ```
 
+### Code style
+
+- Run `dotnet tool run jb cleanupcode onboard-pro/Onboard.sln --profile "GoogleStyle"` before committing to ensure code layout matches the Google C# guide enforced in CI.
+- If the command is missing, run `dotnet tool restore` once per clone to install the ReSharper Global Tools CLI locally.
+
 ## Contributing
 
 1. Create a feature branch from `main`.

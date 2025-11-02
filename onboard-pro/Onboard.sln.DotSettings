@@ -1,0 +1,122 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <s:String x:Key="/Default/CodeStyle/CodeFormatting/CSharpFormat/TYPE_MEMBERS_LAYOUT_PATTERN">
+    <Pattern>
+      <!-- 1. Nested types -->
+      <Entry>
+        <Match>
+          <Or>
+            <Kind Is="class" />
+            <Kind Is="struct" />
+            <Kind Is="interface" />
+            <Kind Is="enum" />
+            <Kind Is="delegate" />
+          </Or>
+        </Match>
+        <Sort>
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+
+      <!-- 2. Static, const, and readonly fields -->
+      <Entry>
+        <Match>
+          <And>
+            <Kind Is="field" />
+            <Or>
+              <Static />
+              <Readonly />
+              <Constant />
+            </Or>
+          </And>
+        </Match>
+        <Sort>
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+
+      <!-- 3. Instance fields and properties -->
+      <Entry>
+        <Match>
+          <Or>
+            <And>
+              <Kind Is="field" />
+              <Not>
+                <Or>
+                  <Static />
+                  <Readonly />
+                  <Constant />
+                </Or>
+              </Not>
+            </And>
+            <And>
+              <Kind Is="property" />
+              <Not>
+                <Static />
+              </Not>
+            </And>
+          </Or>
+        </Match>
+        <Sort>
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+
+      <!-- 4. Constructors and finalizers -->
+      <Entry>
+        <Match>
+          <Or>
+            <Kind Is="constructor" />
+            <Kind Is="static-constructor" />
+            <Kind Is="destructor" />
+          </Or>
+        </Match>
+        <Sort>
+          <Static />
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+
+      <!-- 5. Methods -->
+      <Entry>
+        <Match>
+          <Or>
+            <Kind Is="method" />
+            <Kind Is="operator" />
+            <Kind Is="indexer" />
+          </Or>
+        </Match>
+        <Sort>
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+
+      <!-- 6. Events -->
+      <Entry>
+        <Match>
+          <Kind Is="event" />
+        </Match>
+        <Sort>
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+
+      <!-- Fallback -->
+      <Entry>
+        <Match>
+          <Kind Is="member" />
+        </Match>
+        <Sort>
+          <Access Order="public internal protected-internal protected private" />
+        </Sort>
+      </Entry>
+    </Pattern>
+  </s:String>
+  <s:String x:Key="/Default/CodeStyle/CodeCleanup/Profiles/=GoogleStyle/@EntryIndexedValue">&lt;Profile name="GoogleStyle"&gt;
+  &lt;ReformatCode&gt;True&lt;/ReformatCode&gt;
+  &lt;ApplyFileLayout&gt;True&lt;/ApplyFileLayout&gt;
+&lt;/Profile&gt;</s:String>
+	<s:Boolean x:Key="/Default/Environment/SettingsMigration/IsMigratorApplied/=JetBrains_002EReSharper_002EPsi_002ECSharp_002ECodeStyle_002ECSharpKeepExistingMigration/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/Environment/SettingsMigration/IsMigratorApplied/=JetBrains_002EReSharper_002EPsi_002ECSharp_002ECodeStyle_002ECSharpPlaceEmbeddedOnSameLineMigration/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/Environment/SettingsMigration/IsMigratorApplied/=JetBrains_002EReSharper_002EPsi_002ECSharp_002ECodeStyle_002ECSharpUseContinuousIndentInsideBracesMigration/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/Environment/SettingsMigration/IsMigratorApplied/=JetBrains_002EReSharper_002EPsi_002ECSharp_002ECodeStyle_002ESettingsUpgrade_002EMigrateBlankLinesAroundFieldToBlankLinesAroundProperty/@EntryIndexedValue">True</s:Boolean>
+</wpf:ResourceDictionary>

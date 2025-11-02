@@ -1,6 +1,6 @@
-namespace Onboard.Core.Models;
-
 using System.Runtime.InteropServices;
+
+namespace Onboard.Core.Models;
 
 /// <summary>
 /// Represents parsed command-line options.
